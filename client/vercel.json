@@ -1,0 +1,50 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://easydoctor-backend.onrender.com/api/$1"
+    },
+    {
+      "source": "/chatbot/(.*)",
+      "destination": "https://easydoctor-backend.onrender.com/chatbot/$1"
+    },
+    {
+      "source": "/accounts/(.*)",
+      "destination": "https://easydoctor-backend.onrender.com/accounts/$1"
+    },
+    {
+      "source": "/patient/(.*)",
+      "destination": "https://easydoctor-backend.onrender.com/patient/$1"
+    },
+    {
+      "source": "/professional/(.*)",
+      "destination": "https://easydoctor-backend.onrender.com/professional/$1"
+    },
+    {
+      "source": "/administration/(.*)",
+      "destination": "https://easydoctor-backend.onrender.com/administration/$1"
+    },
+    {
+      "source": "/static/(.*)",
+      "destination": "https://easydoctor-backend.onrender.com/static/$1"
+    },
+    {
+      "source": "/media/(.*)",
+      "destination": "https://easydoctor-backend.onrender.com/media/$1"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET,POST,PUT,DELETE,OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type,X-CSRFToken,Authorization" }
+      ]
+    }
+  ]
+}

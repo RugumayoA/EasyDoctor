@@ -27,14 +27,12 @@ const pagesToDjango = {
 
 export default defineConfig(({ command }) => ({
   plugins: [react()],
-  // The production build is served by Django as static files (/static/client/).
-  base: command === 'build' ? '/static/client/' : '/',
+  // In production (Vercel), base is '/' — Vercel serves from root.
+  // During local dev, base is also '/' (Vite dev server).
+  base: '/',
   build: {
     outDir: 'dist',
     emptyOutDir: true,
-    // Keep the CSS exactly as written: re-minifying rounds values such as
-    // Bootstrap's column widths (16.66666667% -> 16.6667%), which moves text
-    // by a fraction of a pixel compared with the Django pages.
     cssMinify: false,
   },
   server: {

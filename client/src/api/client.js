@@ -1,7 +1,8 @@
 /*
- * Calls to the Django JSON API (/api/...). Same origin: the session cookie
- * goes with every request, and changes send Django's CSRF token in the
- * X-CSRFToken header (the csrftoken cookie is set by GET /api/auth/me/).
+ * Calls to the Django JSON API (/api/...). Same origin in development
+ * (Vite proxies to Django). In production on Vercel, calls go to the
+ * Render backend via vercel.json rewrites — still same origin from
+ * the browser's perspective so session cookies work.
  */
 
 export function getCookie(name) {
